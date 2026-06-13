@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sanu Labs 🥼 Science Engine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#000;
+color:white;
+overflow-x:hidden;
+}
+
+h1,h2{color:#00f7ff}
+
+.page{display:none;padding:15px}
+.active{display:block}
+
+/* HOME */
+.grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px;
+padding:10px;
+}
+
+.btn{
+padding:10px;
+background:#111;
+border:1px solid #00f7ff55;
+border-radius:10px;
+cursor:pointer;
+text-align:center;
+}
+
+/* BOX */
+.box{
+background:#111;
+padding:12px;
+margin:10px 0;
+border-radius:10px;
+border:1px solid #00f7ff33;
+cursor:pointer;
+}
+
+/* ROCKET ANIMATION */
+#rocket{
+position:fixed;
+bottom:-200px;
+left:50%;
+transform:translateX(-50%);
+font-size:60px;
+transition:2s;
+opacity:0;
+}
+
+/* CONTACT */
+.contact{
+position:fixed;
+bottom:15px;
+right:15px;
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+.icon{
+width:50px;
+height:50px;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#111;
+border:1px solid #00f7ff55;
+cursor:pointer;
+}
+.icon:hover{background:#00f7ff;color:black}
+</style>
+</head>
+
+<body>
+
+<!-- HOME -->
+<div id="home" class="page active">
+
+<h1 style="text-align:center">🧪 SANU LABS SCIENCE ENGINE</h1>
+
+<div class="grid">
+<div class="btn" onclick="openDomain('Medical')">Medical Lab</div>
+<div class="btn" onclick="openDomain('AI')">AI Lab</div>
+<div class="btn" onclick="openDomain('Space')">Space Lab</div>
+<div class="btn" onclick="openDomain('Energy')">Energy Lab</div>
+</div>
+
+</div>
+
+<!-- PANEL -->
+<div id="panel" class="page">
+
+<h2 id="title"></h2>
+<div id="list"></div>
+
+<button onclick="back()">⬅ Back</button>
+
+</div>
+
+<!-- IDEA -->
+<div id="idea" class="page">
+
+<h2 id="ititle"></h2>
+
+<div class="box" id="content"></div>
+
+<button onclick="backPanel()">⬅ Back</button>
+
+</div>
+
+<!-- ROCKET -->
+<div id="rocket">🚀</div>
+
+<!-- CONTACT -->
+<div class="contact">
+<div class="icon" onclick="window.open('https://wa.me/916299386787')">📞</div>
+<div class="icon" onclick="window.open('https://instagram.com/sanuinferno')">📸</div>
+</div>
+
+<script>
+
+let DB={};
+
+/* UNIQUE GENERATOR (NO SAME WORD SYSTEM) */
+function generate(domain){
+
+let baseWords = {
+Medical:["Neuro","Cell","Bio","Nano","Pulse","Gene","Vita","MedX"],
+AI:["NeuroAI","Logic","Quantum","Synapse","Deep","Core","Mind","Auto"],
+Space:["Orbit","Galaxy","Nova","Astro","Cosmo","Void","Star","Flux"],
+Energy:["Volt","Fusion","Plasma","Solar","Wave","Ion","Charge","Grid"]
+};
+
+DB[domain]=[];
+
+for(let i=1;i<=100;i++){
+
+let w = baseWords[domain][i%8];
+
+DB[domain].push({
+title:`${w}-${domain}-Research-${i}`,
+
+problem:`${w} based ${domain} system shows instability in real environments, requiring advanced adaptive correction layers and multi-variable optimization.`,
+
+theory:`The ${w} framework introduces a layered intelligence architecture combining adaptive computation, quantum probability modeling, and recursive neural enhancement. It evolves dynamically through environmental feedback and self-correcting algorithms, making the system progressively more efficient and autonomous.`,
+
+innovation:`Next evolution of ${w} includes fully autonomous self-learning modules, biological integration with nano-systems, quantum entanglement-based computation, and zero-latency adaptive intelligence networks.`
+});
+
+}
+}
+
+/* OPEN DOMAIN */
+function openDomain(d){
+
+generate(d);
+
+document.getElementById("home").classList.remove("active");
+document.getElementById("panel").classList.add("active");
+
+document.getElementById("title").innerText="🧪 "+d+" LAB";
+
+let html="";
+DB[d].forEach((x,i)=>{
+html+=`<div class="box" onclick="openIdea('${d}',${i})">${x.title}</div>`;
+});
+
+document.getElementById("list").innerHTML=html;
+
+}
+
+/* IDEA OPEN + ROCKET */
+function openIdea(d,i){
+
+document.getElementById("panel").classList.remove("active");
+document.getElementById("idea").classList.add("active");
+
+let x=DB[d][i];
+
+document.getElementById("ititle").innerText=x.title;
+
+/* ROCKET ANIMATION */
+let r=document.getElementById("rocket");
+r.style.bottom="50%";
+r.style.opacity="1";
+
+setTimeout(()=>{
+r.style.bottom="-200px";
+r.style.opacity="0";
+},1500);
+
+document.getElementById("content").innerHTML=`
+
+<p><b>⚠ Problem:</b><br>${x.problem}</p>
+<hr>
+<p><b>🔬 Theory (Research Level):</b><br>${x.theory}</p>
+<hr>
+<p><b>💡 Innovation:</b><br>${x.innovation}</p>
+
+`;
+
+}
+
+function back(){
+document.getElementById("panel").classList.remove("active");
+document.getElementById("home").classList.add("active");
+}
+
+function backPanel(){
+document.getElementById("idea").classList.remove("active");
+document.getElementById("panel").classList.add("active");
+}
+
+</script>
+
+</body>
+</html>
